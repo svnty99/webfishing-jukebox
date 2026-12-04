@@ -3,209 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lobby Jukebox Songs</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>Jukebox songs</title>
 <style>
-/* VOICE everyday and cozy: a song book players open mid-lobby, quick to scan
-   IDEA the jukebox's song menu pinned up on the dock at the lake
-   PICTURE a dusk lake band: wooden dock, a jukebox on it, a bobber with ripples, notes drifting up
-   COLOUR lake teal ground band, white page (night lake in dark), coral bobber as the one accent
-   TYPE Fredoka (rounded, game-like) for titles + Nunito for text
-   LAYOUT title and song count over the scene band; command strip; search + playlist chips; one list */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1f25);--ink:light-dark(#11303a,#e6f2f2);--soft:light-dark(#4d6b73,#9dbcc1);--lake:light-dark(#1c6f7e,#123d47);--lake2:light-dark(#2b8c98,#18525c);--sky:light-dark(#ffc9a3,#27455a);--sky2:light-dark(#ffe7c7,#3a5a6c);--wood:light-dark(#9a6438,#6b4528);--wood2:light-dark(#7a4b27,#4f321c);--coral:#ff5f45;--line:light-dark(#dbe7e9,#20414a);--chip:light-dark(#eef6f7,#14323a);--hi:light-dark(#fff3ef,#2b2522)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-.top{background:var(--lake);color:#fff}
-.head{max-width:1240px;margin:0 auto;padding:clamp(22px,3vw,40px) max(5vw,16px) 0;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
-h1{font:600 clamp(32px,5vw,50px)/1.05 Fredoka,Nunito,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
-.head p{margin:6px 0 0;color:#d9f1f3;max-width:56ch}
-.count{font:600 18px/1.2 Fredoka,sans-serif;color:#fff;background:rgba(255,255,255,.14);border-radius:999px;padding:8px 16px;white-space:nowrap}
-.fig{position:relative;height:clamp(170px,24vw,260px)}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.cmds{background:var(--lake2);color:#fff}
-.cmds .in{max-width:1240px;margin:0 auto;padding:14px max(5vw,16px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px 20px}
-.cmd{display:flex;gap:10px;align-items:baseline}
-.cmd code{font:700 15px/1.3 ui-monospace,Menlo,monospace;background:rgba(0,0,0,.18);padding:3px 8px;border-radius:7px;white-space:nowrap}
-.cmd span{color:#e3f6f7;font-size:15px}
-main{max-width:1240px;margin:0 auto;padding:22px max(5vw,16px) 48px}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.search{flex:1 1 280px;position:relative}
-.search input{width:100%;font:16px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 14px;min-height:46px}
-.search input:focus{outline:none;border-color:var(--lake2)}
-button{font:700 15px Nunito,sans-serif;cursor:pointer;border-radius:12px;min-height:44px}
-.btn{background:var(--coral);color:#fff;border:0;padding:0 18px}
-.btn:hover{filter:brightness(1.07)}
-button:focus-visible,.chip:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
-.chip{background:var(--chip);color:var(--ink);border:2px solid transparent;padding:0 14px;font-weight:700}
-.chip small{font-weight:600;color:var(--soft);margin-left:4px}
-.chip[aria-pressed=true]{background:var(--lake);color:#fff;border-color:var(--lake)}
-.chip[aria-pressed=true] small{color:#cdeef0}
-.note{color:var(--soft);font-size:14px;margin:8px 0 14px}
-ol{list-style:none;margin:0;padding:0;border-top:2px solid var(--line)}
-li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 16px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--line)}
-li.pick{background:var(--hi)}
-.t{font:600 18px/1.25 Fredoka,Nunito,sans-serif}
-.a{color:var(--soft);font-size:15px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.tag{font-size:13px;font-weight:700;color:var(--soft);background:var(--chip);border-radius:6px;padding:1px 7px}
-.tag.ly{color:#fff;background:var(--lake2)}
-.len{color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
-.copy{background:transparent;color:var(--ink);border:2px solid var(--line);padding:0 14px;white-space:nowrap}
-.copy:hover{border-color:var(--lake2)}
-.copy.ok{background:var(--lake);border-color:var(--lake);color:#fff}
-.empty{padding:28px 4px;color:var(--soft)}
-footer{color:var(--soft);font-size:14px;margin-top:22px}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
-.bob{animation:bob 2.6s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.bob{animation:none}}
-@media(max-width:600px){li{grid-template-columns:minmax(0,1fr) auto}.len{grid-column:2;grid-row:1}.copy{grid-column:1/-1;justify-self:start}.cmd code{font-size:14px}}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#1a1a1a,#ddd);--soft:light-dark(#666,#999);--line:light-dark(#ddd,#333);--hover:light-dark(#f3f3f3,#222)}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:680px;padding:32px 16px 64px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+h1{font-size:20px;margin:0 0 16px}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 20px;margin:0 0 28px}
+dt{font-family:ui-monospace,monospace;font-size:15px}
+dd{margin:0;color:var(--soft)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+input,select,.tools button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:7px 10px;min-height:40px}
+input{flex:1 1 100%;min-width:0}
+select{flex:1;min-width:0}
+button{cursor:pointer}
+.hint{color:var(--soft);font-size:14px;margin:10px 0}
+ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li{border-bottom:1px solid var(--line)}
+li button{display:flex;gap:16px;justify-content:space-between;width:100%;padding:8px 4px;font:inherit;color:inherit;text-align:left;background:none;border:0}
+li button:hover,li.pick button{background:var(--hover)}
+li span{color:var(--soft)}
+.len{white-space:nowrap;font-variant-numeric:tabular-nums}
+.empty{padding:8px 4px;color:var(--soft)}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="head">
-    <div>
-      <h1>Lobby Jukebox Songs</h1>
-      <p>Every song the jukebox can play on the in-game guitar. Find one, copy its request, paste it in chat.</p>
-    </div>
-    <div class="count" id="count">Loading songs…</div>
-  </div>
-  <div class="fig" aria-hidden="true"><svg id="scene"></svg></div>
-</header>
-<section class="cmds" aria-label="Chat commands">
-  <div class="in">
-    <div class="cmd"><code>!request song</code><span>queue a song (one a minute)</span></div>
-    <div class="cmd"><code>!np</code><span>what's playing now</span></div>
-    <div class="cmd"><code>!queue</code><span>what's up next</span></div>
-    <div class="cmd"><code>!skip</code><span>vote to skip (half the lobby)</span></div>
-  </div>
-</section>
-<main>
-  <div class="tools">
-    <div class="search"><input id="q" type="search" placeholder="Search by song or artist" aria-label="Search songs" autocomplete="off"></div>
-    <button class="btn" id="rand" type="button">Pick one for me</button>
-  </div>
-  <div class="chips" id="chips" role="group" aria-label="Playlists"></div>
-  <p class="note" id="note">Part of a title is enough, like <b>!request baker</b> for Baker Street. Spell the words you use correctly.</p>
-  <ol id="list"></ol>
-  <footer>Requests work in lobbies where this jukebox is running. Songs marked “lyrics” show the words on screen while they play.</footer>
-</main>
+<h1>Jukebox songs</h1>
+<dl>
+  <dt>!request song</dt><dd>queue a song (one a minute)</dd>
+  <dt>!np</dt><dd>what's playing</dd>
+  <dt>!queue</dt><dd>what's next</dd>
+  <dt>!skip</dt><dd>vote to skip (half the lobby)</dd>
+</dl>
+<div class="tools">
+  <input id="q" type="search" placeholder="Search" aria-label="Search songs" autocomplete="off">
+  <select id="group" aria-label="Playlist"><option value="">All songs</option></select>
+  <button id="rand" type="button">Random</button>
+</div>
+<p class="hint">Click a song to copy its request, then paste it in chat.</p>
+<ul id="list"></ul>
 <script>
-{
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = s => s > 0 ? Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : '';
 const norm = s => String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]+/g, '');
-let data = {songs: [], groups: []}, group = '', pick = '';
-let memberOf = {};
-
-const scene = $('scene');
-const drawScene = () => {
-  const W = scene.clientWidth, H = scene.clientHeight;
-  if (!W || !H) return;
-  const water = H * 0.46, dockX = W * (W < 520 ? 0.06 : 0.1), dockW = W * (W < 520 ? 0.42 : 0.3);
-  let s = 7, rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
-  let hills = '';
-  for (let i = 0; i < 6; i++) {
-    const x = (i / 5) * W, r = W * (0.14 + rnd() * 0.1);
-    hills += `<ellipse cx="${x}" cy="${water + 4}" rx="${r}" ry="${r * 0.32}" fill="var(--lake)" opacity="${0.35 + i % 2 * 0.15}"/>`;
-  }
-  let ripples = '';
-  for (let i = 0; i < 9; i++) {
-    const x = rnd() * W, y = water + 14 + rnd() * (H - water - 24), w = 20 + rnd() * 50;
-    ripples += `<path d="M${x} ${y}h${w}" stroke="#fff" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/>`;
-  }
-  let planks = '';
-  for (let x = dockX; x < dockX + dockW - 4; x += 18) planks += `<path d="M${x} ${water - 12}v14" stroke="var(--wood2)" stroke-width="2"/>`;
-  const jx = dockX + dockW * 0.5, jw = Math.min(70, W * 0.11), jh = jw * 1.35, jy = water - 12 - jh;
-  const bx = Math.min(W * 0.72, dockX + dockW + W * 0.22), by = water + (H - water) * 0.42;
-  let notes = '';
-  [[0.2, 0.55], [0.55, 0.2], [0.85, 0.45]].forEach(([fx, fy], i) => {
-    const x = jx - jw * 0.6 + fx * jw * 1.6 + i * 14, y = jy - 18 - fy * Math.min(70, jy - 20);
-    notes += `<g fill="#fff" opacity=".85"><ellipse cx="${x}" cy="${y}" rx="6" ry="4.6" transform="rotate(-20 ${x} ${y})"/><rect x="${x + 4.4}" y="${y - 20}" width="2.4" height="20"/></g>`;
-  });
-  scene.innerHTML = `
-    <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
-    <linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--lake2)"/><stop offset="1" stop-color="var(--lake)"/></linearGradient></defs>
-    <rect width="${W}" height="${water}" fill="url(#sk)"/>
-    <circle cx="${W * 0.82}" cy="${water * 0.55}" r="${Math.min(46, H * 0.18)}" fill="#fff" opacity=".55"/>
-    ${hills}
-    <rect y="${water}" width="${W}" height="${H - water}" fill="url(#wt)"/>
-    ${ripples}
-    <rect x="${dockX}" y="${water - 12}" width="${dockW}" height="14" rx="3" fill="var(--wood)"/>
-    ${planks}
-    ${[0.08, 0.5, 0.92].map(f => `<rect x="${dockX + dockW * f - 4}" y="${water}" width="8" height="${(H - water) * 0.55}" fill="var(--wood2)"/>`).join('')}
-    <rect x="${dockX}" y="${water + 2}" width="${dockW}" height="${(H - water) * 0.18}" fill="#000" opacity=".12"/>
-    <g>
-      <rect x="${jx - jw / 2}" y="${jy}" width="${jw}" height="${jh}" rx="${jw / 2}" ry="${jw / 2.2}" fill="var(--coral)"/>
-      <rect x="${jx - jw / 2}" y="${jy + jh * 0.55}" width="${jw}" height="${jh * 0.45}" rx="6" fill="#d9442d"/>
-      <path d="M${jx - jw * 0.32} ${jy + jh * 0.45}v${-jh * 0.12}a${jw * 0.32} ${jw * 0.32} 0 0 1 ${jw * 0.64} 0v${jh * 0.12}z" fill="#ffe4b8"/>
-      ${[0, 1, 2].map(i => `<rect x="${jx - jw * 0.3}" y="${jy + jh * (0.62 + i * 0.1)}" width="${jw * 0.6}" height="3" rx="1.5" fill="#fff" opacity=".7"/>`).join('')}
-      <rect x="${jx - jw / 2 + 3}" y="${jy + 6}" width="4" height="${jh * 0.4}" rx="2" fill="#fff" opacity=".35"/>
-    </g>
-    ${notes}
-    <g class="bob"><path d="M${bx - 30} ${by + 9}h60" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="${bx}" cy="${by}" r="10" fill="#fff"/><path d="M${bx - 10} ${by}a10 10 0 0 1 20 0z" fill="var(--coral)"/>
-      <rect x="${bx - 1.5}" y="${by - 20}" width="3" height="11" fill="#fff"/></g>`;
-};
-const sceneObs = new ResizeObserver(drawScene);
-sceneObs.observe(scene);
-
-const chipHtml = (key, label, n) => `<button type="button" class="chip" data-g="${esc(key)}" aria-pressed="${group === key}">${esc(label)}<small>${n}</small></button>`;
-const renderChips = () => {
-  $('chips').innerHTML = chipHtml('', 'All songs, A to Z', data.songs.length) +
-    data.groups.map(g => chipHtml(g.name, g.name, g.songs.length)).join('');
-};
+let data = {songs: [], groups: []}, pick = '';
 
 const render = () => {
-  const q = norm($('q').value.trim());
+  const words = norm($('q').value.trim()).split(' ');
+  const group = data.groups.find(g => g.name === $('group').value);
   const byId = Object.fromEntries(data.songs.map(s => [s.id, s]));
-  let rows = group ? (data.groups.find(g => g.name === group)?.songs || []).map(id => byId[id]).filter(Boolean) : data.songs;
-  if (q) rows = rows.filter(s => q.split(' ').every(w => norm(s.title + ' ' + s.artist + ' ' + s.id).includes(w)));
-  $('list').innerHTML = rows.length ? rows.map(s => `
-    <li class="${s.id === pick ? 'pick' : ''}" id="s-${esc(s.id)}">
-      <div><div class="t">${esc(s.title)}</div>${s.artist ? `<div class="a">${esc(s.artist)}</div>` : ''}
-        <div class="tags">${s.lyrics ? '<span class="tag ly">lyrics</span>' : ''}${(memberOf[s.id] || []).map(g => `<span class="tag">${esc(g)}</span>`).join('')}</div></div>
-      <span class="len">${fmt(s.len)}</span>
-      <button type="button" class="copy" data-t="${esc(s.title)}">Copy request</button>
-    </li>`).join('') : `<li class="empty">No song matches “${esc($('q').value.trim())}”. Try fewer letters or another word.</li>`;
-  $('note').hidden = !!q;
+  const rows = (group ? group.songs.map(id => byId[id]).filter(Boolean) : data.songs)
+    .filter(s => words.every(w => norm(s.title + ' ' + s.artist + ' ' + s.id).includes(w)));
+  $('list').innerHTML = rows.map(s => `<li${s.id === pick ? ' class="pick"' : ''}><button type="button" data-t="${esc(s.title)}"><div>${esc(s.title)} <span>${esc(s.artist)}</span></div><span class="len">${fmt(s.len)}</span></button></li>`).join('')
+    || '<li class="empty">No songs found.</li>';
 };
 
-$('chips').addEventListener('click', e => {
-  const b = e.target.closest('.chip'); if (!b) return;
-  group = b.dataset.g; pick = ''; renderChips(); render();
-});
-$('q').addEventListener('input', () => { pick = ''; render(); });
-$('list').addEventListener('click', async e => {
-  const b = e.target.closest('.copy'); if (!b) return;
-  const text = '!request ' + b.dataset.t;
-  try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
-  catch { b.textContent = text; }
-  b.classList.add('ok');
-  setTimeout(() => { b.textContent = 'Copy request'; b.classList.remove('ok'); }, 1800);
-});
+const reset = () => { pick = ''; render(); };
+$('q').addEventListener('input', reset);
+$('group').addEventListener('change', reset);
 $('rand').addEventListener('click', () => {
   if (!data.songs.length) return;
-  group = ''; $('q').value = '';
+  $('q').value = $('group').value = '';
   pick = data.songs[Math.floor(Math.random() * data.songs.length)].id;
-  renderChips(); render();
-  document.getElementById('s-' + pick)?.scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  render();
+  document.querySelector('.pick').scrollIntoView({block: 'center'});
+});
+$('list').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const text = '!request ' + b.dataset.t, len = b.querySelector('.len');
+  b.dataset.len ??= len.textContent;
+  try { await navigator.clipboard.writeText(text); len.textContent = 'copied'; }
+  catch { len.textContent = text; }
+  clearTimeout(b.timer);
+  b.timer = setTimeout(() => { len.textContent = b.dataset.len; }, 1800);
 });
 
 fetch('songs.json').then(r => r.json()).then(d => {
   data = d;
-  memberOf = {};
-  d.groups.forEach(g => g.songs.forEach(id => (memberOf[id] = memberOf[id] || []).push(g.name)));
-  $('count').textContent = d.songs.length + ' songs · ' + d.groups.length + ' playlists';
-  renderChips(); render();
-}).catch(() => { $('count').textContent = 'Song list unavailable'; $('list').innerHTML = '<li class="empty">The song list could not be loaded. Try reloading the page.</li>'; });
-}
+  d.groups.forEach(g => $('group').add(new Option(g.name, g.name)));
+  render();
+}).catch(() => { $('list').innerHTML = '<li class="empty">The song list could not be loaded. Try reloading.</li>'; });
 </script>
 </body>
 </html>
